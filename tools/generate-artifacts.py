@@ -308,8 +308,10 @@ def soffritto():
 # --------------------------------------------------------------------------
 def brainwasd():
     case, cap, accent, paper, ink = "#3a3532", "#d9d3cb", "#ff5b1f", "#ece7dc", "#3a3532"
-    oy = 98.0
-    out = [ground_shadow(87.5, 124, 54, 16)]
+    # flat, with nothing rising off it like the other artifacts have: it sits higher
+    # so that the device itself, not its shadow, is on the centre of the guides
+    oy = 84.0
+    out = [ground_shadow(87.5, oy + 26, 54, 16)]
     out.append("  <g>")
     out.append("    " + box(-42, -28, 0, 84, 56, 6, shade(case, 1.12), oy=oy))
     out.append("    " + plate(-40, -26, 6.2, 80, 52, "#000000", oy=oy, opacity=0.1))
