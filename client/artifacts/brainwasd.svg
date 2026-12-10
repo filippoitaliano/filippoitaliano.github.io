@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 150" width="175" height="150" role="img" aria-label="brainwasd">
+  <title>brainwasd</title>
+  <defs>
+    <radialGradient id="sh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3a3532" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3a3532" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g fill="none" stroke="#e6e2dc" stroke-width="0.6" opacity="0.9">
+    <circle cx="87.5" cy="75" r="61"/>
+    <path d="M87.5 12 V138"/>
+    <path d="M33 43.5 L142 106.5"/>
+    <path d="M33 106.5 L142 43.5"/>
+  </g>
+  <g fill="none" stroke="#d9d5cf" stroke-width="0.9" stroke-linecap="round" opacity="0.75">
+    <path d="M18 47 L52 67"/>
+    <path d="M24 41 L46 54"/>
+    <path d="M124 96 L158 116"/>
+    <path d="M132 106 L152 118"/>
+  </g>
+  <ellipse cx="87.5" cy="110.0" rx="54" ry="16" fill="url(#sh)"/>
+  <g>
+    <polygon points="26.88,71.00 99.62,113.00 99.62,119.00 26.88,77.00" fill="#3a3735"/>
+<polygon points="148.12,85.00 99.62,113.00 99.62,119.00 148.12,91.00" fill="#45423f"/>
+<polygon points="75.38,43.00 148.12,85.00 99.62,113.00 26.88,71.00" fill="#514d4a"/>
+    <polygon points="75.38,44.80 144.66,84.80 99.62,110.80 30.34,70.80" fill="#000000" opacity="0.1"/>
+    <polygon points="106.55,74.00 130.80,88.00 130.80,93.00 106.55,79.00" fill="#272421"/>
+<polygon points="144.66,80.00 130.80,88.00 130.80,93.00 144.66,85.00" fill="#2f2b28"/>
+<polygon points="120.41,66.00 144.66,80.00 130.80,88.00 106.55,74.00" fill="#37322f"/>
+    <polygon points="120.84,68.05 140.76,79.55 131.23,85.05 111.32,73.55" fill="#ece7dc"/>
+    <polygon points="120.84,69.85 132.97,76.85 131.58,77.65 119.46,70.65" fill="#3a3532" opacity="0.75"/>
+    <polygon points="117.38,71.85 125.17,76.35 123.79,77.15 115.99,72.65" fill="#3a3532" opacity="0.75"/>
+    <polygon points="66.72,48.00 75.38,53.00 75.38,57.00 66.72,52.00" fill="#9c9792"/>
+<polygon points="84.04,48.00 75.38,53.00 75.38,57.00 84.04,52.00" fill="#bab5ae"/>
+<polygon points="75.38,43.00 84.04,48.00 75.38,53.00 66.72,48.00" fill="#d9d3cb"/>
+    <polygon points="77.11,54.00 85.77,59.00 85.77,63.00 77.11,58.00" fill="#9c9792"/>
+<polygon points="94.43,54.00 85.77,59.00 85.77,63.00 94.43,58.00" fill="#bab5ae"/>
+<polygon points="85.77,49.00 94.43,54.00 85.77,59.00 77.11,54.00" fill="#d9d3cb"/>
+    <polygon points="56.32,54.00 64.98,59.00 64.98,63.00 56.32,58.00" fill="#9c9792"/>
+<polygon points="73.64,54.00 64.98,59.00 64.98,63.00 73.64,58.00" fill="#bab5ae"/>
+<polygon points="64.98,49.00 73.64,54.00 64.98,59.00 56.32,54.00" fill="#d9d3cb"/>
+    <polygon points="87.50,60.00 96.16,65.00 96.16,69.00 87.50,64.00" fill="#9c9792"/>
+<polygon points="104.82,60.00 96.16,65.00 96.16,69.00 104.82,64.00" fill="#bab5ae"/>
+<polygon points="96.16,55.00 104.82,60.00 96.16,65.00 87.50,60.00" fill="#d9d3cb"/>
+    <polygon points="66.72,60.00 75.38,65.00 75.38,69.00 66.72,64.00" fill="#9c9792"/>
+<polygon points="84.04,60.00 75.38,65.00 75.38,69.00 84.04,64.00" fill="#bab5ae"/>
+<polygon points="75.38,55.00 84.04,60.00 75.38,65.00 66.72,60.00" fill="#d9d3cb"/>
+    <polygon points="45.93,60.00 54.59,65.00 54.59,69.00 45.93,64.00" fill="#9c9792"/>
+<polygon points="63.25,60.00 54.59,65.00 54.59,69.00 63.25,64.00" fill="#bab5ae"/>
+<polygon points="54.59,55.00 63.25,60.00 54.59,65.00 45.93,60.00" fill="#d9d3cb"/>
+    <polygon points="97.89,66.00 106.55,71.00 106.55,75.00 97.89,70.00" fill="#9c9792"/>
+<polygon points="115.21,66.00 106.55,71.00 106.55,75.00 115.21,70.00" fill="#bab5ae"/>
+<polygon points="106.55,61.00 115.21,66.00 106.55,71.00 97.89,66.00" fill="#d9d3cb"/>
+    <polygon points="77.11,66.00 85.77,71.00 85.77,75.00 77.11,70.00" fill="#9c9792"/>
+<polygon points="94.43,66.00 85.77,71.00 85.77,75.00 94.43,70.00" fill="#bab5ae"/>
+<polygon points="85.77,61.00 94.43,66.00 85.77,71.00 77.11,66.00" fill="#d9d3cb"/>
+    <polygon points="56.32,66.00 64.98,71.00 64.98,75.00 56.32,70.00" fill="#9c9792"/>
+<polygon points="73.64,66.00 64.98,71.00 64.98,75.00 73.64,70.00" fill="#bab5ae"/>
+<polygon points="64.98,61.00 73.64,66.00 64.98,71.00 56.32,66.00" fill="#d9d3cb"/>
+    <polygon points="35.54,66.00 44.20,71.00 44.20,75.00 35.54,70.00" fill="#9c9792"/>
+<polygon points="52.86,66.00 44.20,71.00 44.20,75.00 52.86,70.00" fill="#bab5ae"/>
+<polygon points="44.20,61.00 52.86,66.00 44.20,71.00 35.54,66.00" fill="#d9d3cb"/>
+    <polygon points="87.50,72.00 96.16,77.00 96.16,81.00 87.50,76.00" fill="#9c9792"/>
+<polygon points="104.82,72.00 96.16,77.00 96.16,81.00 104.82,76.00" fill="#bab5ae"/>
+<polygon points="96.16,67.00 104.82,72.00 96.16,77.00 87.50,72.00" fill="#d9d3cb"/>
+    <polygon points="66.72,72.00 75.38,77.00 75.38,81.00 66.72,76.00" fill="#9c9792"/>
+<polygon points="84.04,72.00 75.38,77.00 75.38,81.00 84.04,76.00" fill="#bab5ae"/>
+<polygon points="75.38,67.00 84.04,72.00 75.38,77.00 66.72,72.00" fill="#d9d3cb"/>
+    <polygon points="45.93,72.00 54.59,77.00 54.59,81.00 45.93,76.00" fill="#9c9792"/>
+<polygon points="63.25,72.00 54.59,77.00 54.59,81.00 63.25,76.00" fill="#bab5ae"/>
+<polygon points="54.59,67.00 63.25,72.00 54.59,77.00 45.93,72.00" fill="#d9d3cb"/>
+    <polygon points="77.11,78.00 85.77,83.00 85.77,87.00 77.11,82.00" fill="#9c9792"/>
+<polygon points="94.43,78.00 85.77,83.00 85.77,87.00 94.43,82.00" fill="#bab5ae"/>
+<polygon points="85.77,73.00 94.43,78.00 85.77,83.00 77.11,78.00" fill="#d9d3cb"/>
+    <polygon points="56.32,78.00 64.98,83.00 64.98,87.00 56.32,82.00" fill="#9c9792"/>
+<polygon points="73.64,78.00 64.98,83.00 64.98,87.00 73.64,82.00" fill="#bab5ae"/>
+<polygon points="64.98,73.00 73.64,78.00 64.98,83.00 56.32,78.00" fill="#d9d3cb"/>
+    <polygon points="99.62,80.00 106.55,84.00 106.55,88.00 99.62,84.00" fill="#b74116"/>
+<polygon points="112.61,80.50 106.55,84.00 106.55,88.00 112.61,84.50" fill="#db4e1a"/>
+<polygon points="105.69,76.50 112.61,80.50 106.55,84.00 99.62,80.00" fill="#ff5b1f"/>
+    <polygon points="66.72,84.00 75.38,89.00 75.38,93.00 66.72,88.00" fill="#9c9792"/>
+<polygon points="84.04,84.00 75.38,89.00 75.38,93.00 84.04,88.00" fill="#bab5ae"/>
+<polygon points="75.38,79.00 84.04,84.00 75.38,89.00 66.72,84.00" fill="#d9d3cb"/>
+    <polygon points="107.85,84.75 114.78,88.75 114.78,92.75 107.85,88.75" fill="#b74116"/>
+<polygon points="120.84,85.25 114.78,88.75 114.78,92.75 120.84,89.25" fill="#db4e1a"/>
+<polygon points="113.91,81.25 120.84,85.25 114.78,88.75 107.85,84.75" fill="#ff5b1f"/>
+    <polygon points="116.08,89.50 123.01,93.50 123.01,97.50 116.08,93.50" fill="#b74116"/>
+<polygon points="129.07,90.00 123.01,93.50 123.01,97.50 129.07,94.00" fill="#db4e1a"/>
+<polygon points="122.14,86.00 129.07,90.00 123.01,93.50 116.08,89.50" fill="#ff5b1f"/>
+  </g>
+  <ellipse cx="98.76" cy="99.50" rx="19.60" ry="11.31" fill="#ff5b1f" opacity="0.18"/>
+  <ellipse cx="98.76" cy="99.50" rx="16.53" ry="9.55" fill="#fff1e6"/>
+  <path d="M85.29 99.50 A13.47 7.78 0 0 0 112.23 99.50 L112.23 91.50 A13.47 7.78 0 0 1 85.29 91.50 z" fill="#cc4818"/>
+  <path d="M87.53 102.30 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <path d="M89.78 103.80 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <path d="M92.02 104.74 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <path d="M94.27 105.33 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <path d="M96.51 105.67 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <path d="M98.76 105.78 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <path d="M101.00 105.67 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <path d="M103.25 105.33 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <path d="M105.49 104.74 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <path d="M107.74 103.80 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <path d="M109.98 102.30 v-5.00" stroke="#9e3813" stroke-width="1" opacity="0.7"/>
+  <ellipse cx="98.76" cy="91.50" rx="13.47" ry="7.78" fill="#ff5b1f"/>
+  <ellipse cx="98.76" cy="91.50" rx="9.80" ry="5.66" fill="none" stroke="#ff8457" stroke-width="1"/>
+  <circle cx="36" cy="44" r="3.2" fill="#ff5b1f" opacity="0.45"/>
+  <circle cx="146" cy="60" r="2.6" fill="#ff5b1f" opacity="0.4"/>
+  <circle cx="138" cy="30" r="2.0" fill="#ff5b1f" opacity="0.3"/>
+</svg>

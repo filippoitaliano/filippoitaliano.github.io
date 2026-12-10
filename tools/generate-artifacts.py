@@ -303,6 +303,56 @@ def soffritto():
 
 
 # --------------------------------------------------------------------------
+# brainwasd: a creative controller — the Studio 03 macropad, low and dark, with
+# its keys, the e-paper screen in a tilted pod and the big dial ringed in light.
+# --------------------------------------------------------------------------
+def brainwasd():
+    case, cap, accent, paper, ink = "#3a3532", "#d9d3cb", "#ff5b1f", "#ece7dc", "#3a3532"
+    # flat, with nothing rising off it like the other artifacts have: it sits higher
+    # so that the device itself, not its shadow, is on the centre of the guides
+    oy = 84.0
+    out = [ground_shadow(87.5, oy + 26, 54, 16)]
+    out.append("  <g>")
+    out.append("    " + box(-42, -28, 0, 84, 56, 6, shade(case, 1.12), oy=oy))
+    out.append("    " + plate(-40, -26, 6.2, 80, 52, "#000000", oy=oy, opacity=0.1))
+    # the screen pod, at the back on the right, behind everything else on the case
+    out.append("    " + box(12, -26, 6, 28, 16, 5, shade(case, 0.95), oy=oy))
+    out.append("    " + plate(14.5, -24, 11.2, 23, 11, paper, oy=oy))
+    for i, w in enumerate((14, 9)):
+        out.append("    " + plate(16.5, -22 + i * 4, 11.4, w, 1.6, ink, oy=oy, opacity=0.75))
+    tops = []   # everything that sits on the case, drawn back to front
+    for row in range(4):
+        for col in range(4):
+            tops.append((-38 + col * 12, -24 + row * 12, 10, 10, 4, cap))
+    for i in range(3):                         # accept, variation, discard: same place in every app
+        tops.append((13 + i * 9.5, -8, 8, 7, 4, accent))
+    for x, y, dx, dy, dz, color in sorted(tops, key=lambda t: (t[0] + t[1])):
+        out.append("    " + box(x, y, 6, dx, dy, dz, color, oy=oy))
+    out.append("  </g>")
+    # the dial: a glowing ring on the case, a heavy knob on top of it
+    cx, cy = iso(28, 15, 6, oy=oy)
+    r = 11
+    k = 1.2247   # a circle on the ground plane becomes an ellipse 1.22r wide, 0.71r tall
+    out.append(f'  <ellipse cx="{cx:.2f}" cy="{cy:.2f}" rx="{(r + 5) * k:.2f}" ry="{(r + 5) * 0.7071:.2f}" fill="{accent}" opacity="0.18"/>')
+    out.append(f'  <ellipse cx="{cx:.2f}" cy="{cy:.2f}" rx="{(r + 2.5) * k:.2f}" ry="{(r + 2.5) * 0.7071:.2f}" fill="#fff1e6"/>')
+    h = 8
+    out.append(f'  <path d="M{cx - r * k:.2f} {cy:.2f} A{r * k:.2f} {r * 0.7071:.2f} 0 0 0 {cx + r * k:.2f} {cy:.2f} '
+               f'L{cx + r * k:.2f} {cy - h:.2f} A{r * k:.2f} {r * 0.7071:.2f} 0 0 1 {cx - r * k:.2f} {cy - h:.2f} z" '
+               f'fill="{shade(accent, 0.8)}"/>')
+    for i in range(-5, 6):   # the knurling round its side
+        t = i / 6.0
+        gx = cx + t * r * k
+        gy = cy + math.sqrt(max(0.0, 1 - t * t)) * r * 0.7071
+        out.append(f'  <path d="M{gx:.2f} {gy - 1.5:.2f} v{-(h - 3):.2f}" stroke="{shade(accent, 0.62)}" stroke-width="1" opacity="0.7"/>')
+    out.append(f'  <ellipse cx="{cx:.2f}" cy="{cy - h:.2f}" rx="{r * k:.2f}" ry="{r * 0.7071:.2f}" fill="{accent}"/>')
+    out.append(f'  <ellipse cx="{cx:.2f}" cy="{cy - h:.2f}" rx="{(r - 3) * k:.2f}" ry="{(r - 3) * 0.7071:.2f}" '
+               f'fill="none" stroke="{shade(accent, 1.25)}" stroke-width="1"/>')
+    for nx, ny, rr, o in ((36, 44, 3.2, 0.45), (146, 60, 2.6, 0.4), (138, 30, 2.0, 0.3)):
+        out.append(f'  <circle cx="{nx}" cy="{ny}" r="{rr}" fill="{accent}" opacity="{o}"/>')
+    return wrap("brainwasd", "\n".join(out))
+
+
+# --------------------------------------------------------------------------
 # blindtales-app: an exquisite-corpse card game — a fan of face-down cards
 # with the one card you are given, face up, on top of the pile.
 # --------------------------------------------------------------------------
@@ -732,6 +782,7 @@ if __name__ == "__main__":
     growth = read_growth(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     # Paths are relative to the client dir: `python3 tools/generate-artifacts.py client`.
     targets = {
+        "artifacts/brainwasd.svg": brainwasd(),
         "artifacts/soffritto.svg": soffritto(),
         "artifacts/blindtales-app.svg": blindtales_app(),
         "artifacts/tomato-timer.svg": tomato_timer(),
