@@ -2,7 +2,7 @@ const ARTICLES_BAR_ARTIFACTS = [
   {
     name: 'brainwasd',
     src: '/client/artifacts/brainwasd.svg',
-    href: 'https://brainwasd-landing.vercel.app/',
+    href: 'https://brainwasd.com/',
     alt: 'an isometric macropad with a glowing orange dial and a small paper-like screen',
   },
   {
