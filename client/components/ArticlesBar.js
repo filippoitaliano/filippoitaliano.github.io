@@ -57,14 +57,21 @@ const ARTICLES_BAR_ARTIFACTS = [
 
 class ArticlesBar {
 
-  static _renderArtifact({ name, src, href, alt }) {
+  // Numbered in the order they were planted, so the newest one — first in the
+  // bar — carries the highest number and the garden itself is 01.
+  static _renderArtifact({ name, src, href, alt }, index) {
+    const planted = String(ARTICLES_BAR_ARTIFACTS.length - index).padStart(2, '0');
+
     return `
       <a class="repo-artifact" href="${href}" target="_blank" rel="noopener noreferrer">
-        <img
-          class="repo-artifact-img"
-          src="${window.location.origin}${src}"
-          alt="${alt}"
-        />
+        <span class="repo-artifact-number" aria-hidden="true">${planted}</span>
+        <span class="repo-artifact-plot">
+          <img
+            class="repo-artifact-img"
+            src="${window.location.origin}${src}"
+            alt="${alt}"
+          />
+        </span>
         <span class="repo-artifact-name">${name}</span>
       </a>
     `;

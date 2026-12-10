@@ -788,54 +788,121 @@ a.articles-index-link:hover {
 
 /* Holds the arrow, and takes back the room the bar below reserves for its
    scrollbar, so the bar keeps the place and the margins it already had. The top
-   margin is the one the `hr` above it used to bring. */
+   margin is the one the `hr` above it used to bring, less the room the bar
+   keeps over the cards for them to lift into. */
 .articles-bar-wrapper {
   position: relative;
-  margin-top: 32px;
+  margin-top: 24px;
   margin-bottom: -12px;
 }
 
 .articles-bar {
   display: flex;
-  align-items: flex-start;
+  /* One row, one height: a name that breaks over two lines does not leave the
+     cards around it shorter. */
+  align-items: stretch;
   /* Centered while everything fits, scrollable from the start once it does not. */
   justify-content: center;
   justify-content: safe center;
-  gap: clamp(24px, 8vw, 100px);
-  /* The scrollbar is drawn over the bottom of the box — across the names, on
-     the platforms that overlay it — so the box keeps 12px clear for it. */
-  padding: 0 20px 12px;
+  gap: 14px;
+  /* 8px over the cards, for the lift on hover, which would otherwise be cut off
+     by the edge of the scroller. The scrollbar is drawn over the bottom of the
+     box — across the cards, on the platforms that overlay it — so the box keeps
+     12px clear for it, which is also where the shadow under a lifted card
+     falls. */
+  padding: 8px 20px 12px;
   overflow-x: auto;
   overflow-y: hidden;
+  /* A swipe on a phone comes to rest on a card, not halfway across one. */
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 20px;
 }
 
-/* Which also means the middle of the bar is 6px above the middle of the box,
-   and the arrow belongs next to the artifacts. */
+/* Which also means the middle of the bar is 2px under the middle of the box,
+   and the arrow belongs next to the cards. Here the arrow would land on the
+   last card it is pointing past, so it arrives on a fade of the page's own
+   paper, the way it arrives on the black of a code block. */
 .articles-bar-wrapper .scroll-hint {
-  top: calc(50% - 6px);
+  top: calc(50% - 2px);
+  bottom: 12px;
+  padding-left: 36px;
+  background: linear-gradient(to right, rgba(243, 236, 227, 0), #f3ece3 70%);
 }
 
+/* Every project is a plot of its own: a bed the colour of the page with the
+   ink of it pressed in a little, so the cards read as dug into the paper rather
+   than laid on top of it. */
 .repo-artifact {
+  position: relative;
   display: flex;
   flex: 0 0 auto;
   flex-direction: column;
   align-items: center;
+  /* 120px wide because the names are set in it: narrower and
+     `filippoitaliano.github.io` breaks over three lines. */
+  width: 120px;
+  padding: 18px 8px 12px;
+  border: 1px solid rgba(58, 53, 50, 0.08);
+  border-radius: 14px;
+  background-color: rgba(58, 53, 50, 0.025);
   text-decoration: none;
-  /* The column stays 105px wide because the names are set in it: narrower and
-     `filippoitaliano.github.io` breaks over three lines, which costs the bar
-     more height than the smaller artifact saves. */
-  width: 105px;
+  scroll-snap-align: start;
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 260ms ease,
+    background-color 260ms ease,
+    box-shadow 260ms ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* 175x150 artifacts, so 84x72 keeps the ratio on whole pixels and takes 18px
-   off the height of the whole section. Given as a size rather than as a share
-   of the column, since the column is set by the names underneath. */
+/* When it was planted, in the corner of its plot: the same mono as the name,
+   in the soil it is planted in. */
+.repo-artifact-number {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-family: 'FiraCode-Regular', monospace;
+  font-size: 0.45rem;
+  line-height: 12px;
+  color: #9a634e;
+  opacity: 0.7;
+  transition: color 260ms ease, opacity 260ms ease;
+}
+
+/* The ground under the artifact: the isometric grid every edge in the garden
+   is drawn on, set out in dots — two offset lattices on a 2:1 step — and
+   faded out towards the edge of the plot so the grid sits under the artifact
+   and not across the whole card. */
+.repo-artifact-plot {
+  position: relative;
+  display: block;
+}
+
+.repo-artifact-plot::before {
+  content: '';
+  position: absolute;
+  inset: 6px -4px 0;
+  background:
+    radial-gradient(circle, rgba(58, 53, 50, 0.2) 0.7px, transparent 1.1px) 0 0 / 12px 6px,
+    radial-gradient(circle, rgba(58, 53, 50, 0.2) 0.7px, transparent 1.1px) 6px 3px / 12px 6px;
+  -webkit-mask-image: radial-gradient(ellipse 50% 44% at 50% 62%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 44% at 50% 62%, #000 35%, transparent 100%);
+  transition: opacity 260ms ease;
+}
+
+/* 175x150 artifacts, so 98x84 keeps the ratio on whole pixels. Given as a size
+   rather than as a share of the card, since the card is set by the names
+   underneath. */
 .repo-artifact-img {
-  width: 84px;
-  height: 72px;
+  position: relative;
+  display: block;
+  width: 98px;
+  height: 84px;
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .repo-artifact-name {
+  margin-top: 6px;
   font-family: 'FiraCode-Regular', monospace;
   font-size: 0.45rem;
   /* A whole pixel line height, so one or two lines of name both leave the
@@ -845,6 +912,7 @@ a.articles-index-link:hover {
   text-align: center;
   overflow-wrap: anywhere;
   min-height: 12px;
+  transition: color 260ms ease;
 }
 
 a.repo-artifact:link,
@@ -852,6 +920,45 @@ a.repo-artifact:visited {
   color: #707070;
 }
 
-a.repo-artifact:hover .repo-artifact-name {
+/* Hovered, the plot comes up off the page and the artifact a little further
+   off its plot. Only where there is a pointer to hover with: on a touch screen
+   the lift would stay stuck on whatever was tapped last. */
+@media (hover: hover) {
+  .repo-artifact:hover {
+    transform: translateY(-4px);
+    border-color: rgba(247, 23, 53, 0.28);
+    background-color: rgba(58, 53, 50, 0.01);
+    box-shadow: 0 10px 18px -14px rgba(58, 53, 50, 0.55);
+  }
+
+  .repo-artifact:hover .repo-artifact-img {
+    transform: translateY(-3px);
+  }
+
+  .repo-artifact:hover .repo-artifact-number {
+    color: #f71735;
+    opacity: 1;
+  }
+}
+
+.repo-artifact:hover .repo-artifact-name,
+.repo-artifact:focus-visible .repo-artifact-name {
   color: #f71735;
+}
+
+.repo-artifact:focus-visible {
+  outline: 1.5px solid #f71735;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repo-artifact,
+  .repo-artifact-img {
+    transition: none;
+  }
+
+  .repo-artifact:hover,
+  .repo-artifact:hover .repo-artifact-img {
+    transform: none;
+  }
 }
