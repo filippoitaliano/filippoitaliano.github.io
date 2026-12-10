@@ -1,0 +1,17 @@
+services:
+  # The front-end. The repository root is a mix of site and back-office (server/,
+  # data/, tools/, .git), so the build copies out only what visitors should get:
+  # a new top-level app folder has to be added to the list.
+  - type: web
+    name: garden
+    runtime: static
+    buildCommand: mkdir -p dist && cp -r index.html client atmosfere tomato-timer dist/
+    staticPublishPath: dist
+    domains:
+      - garden.filippoitaliano.com
+    routes:
+      # Routes are client side: any path that is not a file gets the app, which
+      # reads location.pathname. Real files (client/, the apps) are served first.
+      - type: rewrite
+        source: /*
+        destination: /index.html

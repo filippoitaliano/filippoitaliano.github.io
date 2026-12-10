@@ -26,8 +26,10 @@ has to be regenerated with it are written down in `CLAUDE.md`.
 ## Routes
 
 `/` shows the promoted articles, `/articles` is the index of everything listed, and
-`/article/<id>` is a single one. They are all client side: GitHub Pages serves `404.html`
-for the deep links, which bounces them back through the `#bookmark` redirect.
+`/article/<id>` is a single one. They are all client side: on Render, `render.yaml` rewrites
+every path that is not a file to `index.html` (which is why it links its scripts with absolute
+paths). `404.html` and its `#bookmark` redirect are the same trick for GitHub Pages, kept until
+the garden has finished moving.
 
 ## Social preview
 
@@ -46,5 +48,7 @@ bookmark redirect. Regenerate the card with `python3 tools/generate-og-image.py 
 
 ## Production
 
-- Frontend: GitHub Pages on `garden.filippoitaliano.com` (see the CNAME file).
-- Backend: Render, `https://filippoitaliano-github-io.onrender.com` — root directory `server`, start command `npm start`.
+- Frontend: moving from GitHub Pages (the `CNAME` file) to a Render static site, declared in
+  `render.yaml`. Its build only copies out what visitors get (`index.html`, `client`, the apps):
+  a new top-level app folder has to be added to that list.
+- Backend: Render, configured from the dashboard rather than `render.yaml`, `https://filippoitaliano-github-io.onrender.com` — root directory `server`, start command `npm start`.
