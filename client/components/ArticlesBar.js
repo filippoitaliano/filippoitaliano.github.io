@@ -1,5 +1,11 @@
 const ARTICLES_BAR_ARTIFACTS = [
   {
+    name: 'brainwasd',
+    src: '/client/artifacts/brainwasd.svg',
+    href: 'https://brainwasd-landing.vercel.app/',
+    alt: 'an isometric macropad with a glowing orange dial and a small paper-like screen',
+  },
+  {
     name: 'soffritto',
     src: '/client/artifacts/soffritto.svg',
     href: 'https://github.com/filippoitaliano/Soffritto/releases',
