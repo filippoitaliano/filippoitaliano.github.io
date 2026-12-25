@@ -15,7 +15,8 @@ better every time something is added. The rule lives in `garden_growth` in
 - every published article plants one plant, filling the tiles from the middle
   outwards;
 - the flower in the middle opens one more petal, from 5 up to 8, as articles and
-  projects add up.
+  projects add up;
+- once the 3x3 bed is full, every further project brings a butterfly, up to 4.
 
 **Whenever an article is added to `data/articles.json` — or an entry is added to
 `ARTICLES_BAR_ARTIFACTS` in `client/components/ArticlesBar.js` — regenerate the
@@ -46,8 +47,8 @@ Two things read the same rule from the other side and have to keep up with it:
 - `client/og-image.png` bakes in the logo, so it is stale until regenerated.
 
 When the garden outgrows what the current rule can express — the 3x3 cap, the
-five plant shapes, the petal count — grow the rule rather than freezing the
-picture. The point of the logo is that it is never finished.
+five plant shapes, the petal count, the four butterflies — grow the rule rather
+than freezing the picture. The point of the logo is that it is never finished.
 
 ## Articles
 

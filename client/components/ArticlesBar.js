@@ -1,5 +1,11 @@
 const ARTICLES_BAR_ARTIFACTS = [
   {
+    name: 'taccuino-di-unima',
+    src: '/client/artifacts/taccuino-di-unima.svg',
+    href: 'https://animaletti.onrender.com/',
+    alt: 'an isometric open notebook with a pop-up paper region and a marker on its route',
+  },
+  {
     name: 'brainwasd',
     src: '/client/artifacts/brainwasd.svg',
     href: 'https://brainwasd.com/',

@@ -553,5 +553,13 @@
   <ellipse cx="70.40" cy="73.00" rx="1.93" ry="1.04" fill="#b89183"/>
   <ellipse cx="105.01" cy="99.24" rx="1.93" ry="1.04" fill="#b89183"/>
   <ellipse cx="117.11" cy="99.97" rx="1.93" ry="1.04" fill="#b89183"/>
+  <g transform="translate(117 41) rotate(16) scale(1.0)">
+    <path d="M0 0 C-3 -10 -13 -12 -13 -5 C-13 0 -6 2 0 1 z" fill="#f95c71"/>
+    <path d="M0 1 C-5 2 -10 5 -8 9 C-5 12 -1 7 0 3 z" fill="#f7324d"/>
+    <path d="M0 0 C3 -10 13 -12 13 -5 C13 0 6 2 0 1 z" fill="#f71735"/>
+    <path d="M0 1 C5 2 10 5 8 9 C5 12 1 7 0 3 z" fill="#d1132d"/>
+    <path d="M0 -4 V7" stroke="#3a3532" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M0 -4 L-3 -9 M0 -4 L3 -9" stroke="#3a3532" stroke-width="0.8" stroke-linecap="round"/>
+  </g>
   </g>
 </svg>
