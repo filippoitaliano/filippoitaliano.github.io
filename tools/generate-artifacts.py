@@ -250,9 +250,9 @@ def atmosfere():
 
 
 # --------------------------------------------------------------------------
-# taccuino-di-unima: a travel companion for a game — an open notebook with the
-# region standing up from its pages like a pop-up, the route stitched across it
-# and a marker over the spot you have got to.
+# taccuino-di-unima: a travel companion for Pokémon White — an open notebook with
+# the region standing up from its pages like a pop-up, a Poké Ball landed on the
+# route stitched across it, and a Tepig peeking out of the tall grass.
 # --------------------------------------------------------------------------
 def _slab(outline, z, dz, color, oy):
     """An irregular layer of card: `outline` is clockwise on the ground plane, so
@@ -282,6 +282,53 @@ def _pyramid(x, y, z, r, h, color, oy):
             f'    <polygon points="{pts([front, right, tip])}" fill="{color}"/>')
 
 
+def _poke_ball(cx, cy, r, tilt):
+    """Drawn as a sphere and not as a flat badge: the band bends round the front."""
+    red, white, ink = "#f71735", "#fbf6ee", "#3a3532"
+    bow = r * 0.3    # how far the band sags, seen from slightly above
+    band = f"M{-r} 0 Q0 {bow * 2:.2f} {r} 0"
+    by = bow
+    return f"""  <g transform="translate({cx:.2f} {cy:.2f}) rotate({tilt})">
+    <circle r="{r}" fill="{white}"/>
+    <path d="M{-r} 0 A{r} {r} 0 0 0 {r} 0 Q{r * 0.7:.2f} {r * 0.75:.2f} 0 {r * 0.78:.2f} Q{-r * 0.5:.2f} {r * 0.7:.2f} {-r} 0 z" fill="{shade(white, 0.84)}"/>
+    <path d="{band} A{r} {r} 0 0 0 {-r} 0 z" fill="{red}"/>
+    <path d="M{-r} 0 A{r} {r} 0 0 1 {-r * 0.55:.2f} {-r * 0.835:.2f} Q{-r * 0.8:.2f} {-r * 0.2:.2f} {-r * 0.35:.2f} {bow * 0.9:.2f} Q{-r * 0.7:.2f} {bow * 0.6:.2f} {-r} 0 z" fill="{shade(red, 0.8)}"/>
+    <ellipse cx="{r * 0.36:.2f}" cy="{-r * 0.55:.2f}" rx="{r * 0.24:.2f}" ry="{r * 0.15:.2f}" transform="rotate(32 {r * 0.36:.2f} {-r * 0.55:.2f})" fill="#ffffff" opacity="0.75"/>
+    <path d="{band}" fill="none" stroke="{ink}" stroke-width="{r * 0.2:.2f}"/>
+    <circle r="{r}" fill="none" stroke="{ink}" stroke-width="1.5"/>
+    <circle cy="{by:.2f}" r="{r * 0.31:.2f}" fill="{ink}"/>
+    <circle cy="{by:.2f}" r="{r * 0.19:.2f}" fill="{white}"/>
+  </g>"""
+
+
+def _tepig(cx, cy, s):
+    """Only the head: the rest of it is in the grass."""
+    fur, dark, snout, blaze, ink = "#e8833a", "#3a3532", "#f0566a", "#e8b93f", "#3a3532"
+    return f"""  <g transform="translate({cx:.2f} {cy:.2f}) scale({s})">
+    <path d="M-8 -6 C-15 -10 -17 -17 -14 -21 C-9 -19 -4 -14 -3 -9 z" fill="{dark}"/>
+    <path d="M8 -6 C15 -10 17 -17 14 -21 C9 -19 4 -14 3 -9 z" fill="{shade(dark, 1.15)}"/>
+    <ellipse rx="13.5" ry="11.5" fill="{fur}"/>
+    <path d="M-13 -3 C-12 -9 -6 -11.6 0 -11.5 C6 -11.6 12 -9 13 -3 C9 -5.5 5 -5 2.6 -1 L-2.6 -1 C-5 -5 -9 -5.5 -13 -3 z" fill="{dark}"/>
+    <path d="M-2.4 -10.5 L2.4 -10.5 L1.8 1 L-1.8 1 z" fill="{blaze}"/>
+    <g fill="#ffffff"><ellipse cx="-7" cy="-0.6" rx="3" ry="3.5"/><ellipse cx="7" cy="-0.6" rx="3" ry="3.5"/></g>
+    <g fill="{ink}"><ellipse cx="-6.3" cy="-0.2" rx="1.8" ry="2.5"/><ellipse cx="6.3" cy="-0.2" rx="1.8" ry="2.5"/></g>
+    <ellipse cy="4.4" rx="4.8" ry="3.6" fill="{snout}"/>
+    <g fill="{shade(snout, 0.55)}"><circle cx="-1.6" cy="4.4" r="0.9"/><circle cx="1.6" cy="4.4" r="0.9"/></g>
+  </g>"""
+
+
+def _tall_grass(cx, cy, w, color, tall=1.0):
+    """A tuft wide enough to hide in."""
+    blades = []
+    n = 7
+    for i in range(n):
+        t = i / (n - 1) * 2 - 1
+        x, h = cx + t * w, (11 + (i % 2) * 4 - (1 - abs(t)) * 3) * tall
+        blades.append(f'<path d="M{x - 2.6:.2f} {cy + (1 - abs(t)) * 2:.2f} L{x + t * 4:.2f} {cy - h:.2f} '
+                      f'L{x + 2.6:.2f} {cy + (1 - abs(t)) * 2:.2f} z" fill="{shade(color, 1.25 if i % 2 else 0.95)}"/>')
+    return "  <g>" + "".join(blades) + "</g>"
+
+
 def taccuino_di_unima():
     cover, paper, leaf, route, ink = "#f71735", "#fbf6ee", "#2a7061", "#f71735", "#3a3532"
     oy = 93.0
@@ -307,8 +354,7 @@ def taccuino_di_unima():
     out.append(f'    <polyline points="{pts(stops)}" fill="none" stroke="{route}" stroke-width="2.4" '
                f'stroke-linejoin="round" stroke-dasharray="5 3.4"/>')
     # woods and houses, back to front
-    things = [(20, -19, "tree"), (31, -13, "tree"), (13, -5, "tree"), (-28, 3, "tree"),
-              (-16, 3, "tree"), (28, 9, "house"), (20, 14, "house"), (-2, 11, "tree")]
+    things = [(16, -21, "tree"), (28, -18, "tree"), (-29, 1, "tree"), (4, 12, "house")]
     for x, y, kind in sorted(things, key=lambda t: t[0] + t[1]):
         if kind == "tree":
             out.append(_pyramid(x, y, 10.5, 3.6, 13, shade(leaf, 0.92), oy))
@@ -316,14 +362,15 @@ def taccuino_di_unima():
             out.append("    " + box(x - 3, y - 3, 10.5, 6, 6, 5, paper, oy=oy))
             out.append(_pyramid(x, y, 15.5, 3.9, 5, "#c6aa4a", oy))
     out.append("  </g>")
-    # you are here: a folded arrow hanging over the route
-    mx, my = stops[2]
-    out.append(f"""  <ellipse cx="{mx:.2f}" cy="{my:.2f}" rx="8" ry="4.6" fill="none" stroke="{route}" stroke-width="1.6" opacity="0.7"/>
-  <g transform="translate({mx:.2f} {my - 7:.2f})">
-    <path d="M0 0 L-8.5 -19 L0 -15.5 z" fill="{shade(route, 0.78)}"/>
-    <path d="M0 0 L8.5 -19 L0 -15.5 z" fill="{route}"/>
-    <path d="M-8.5 -19 L0 -22.5 L8.5 -19 L0 -15.5 z" fill="{shade(route, 1.35)}"/>
-  </g>""")
+    # you are here: the ball has just landed on the route
+    mx, my = iso(-9, 0, 10.8, oy=oy)
+    out.append(f'  <ellipse cx="{mx:.2f}" cy="{my:.2f}" rx="17" ry="7.5" fill="{ink}" opacity="0.28"/>')
+    out.append(_poke_ball(mx, my - 17, 19, -12))
+    # and somebody is watching it from the tall grass
+    gx, gy = iso(29, 0, 10.8, oy=oy)
+    out.append(_tall_grass(gx, gy - 3, 15, shade(leaf, 0.8)))
+    out.append(_tepig(gx, gy - 11, 1.05))
+    out.append(_tall_grass(gx, gy + 4, 15, leaf, 0.72))
     for nx, ny, r, o in ((36, 42, 3.2, 0.45), (141, 48, 2.6, 0.4), (128, 28, 2.0, 0.3)):
         out.append(f'  <circle cx="{nx}" cy="{ny}" r="{r}" fill="{route}" opacity="{o}"/>')
     return wrap("taccuino-di-unima", "\n".join(out))
