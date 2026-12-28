@@ -54,28 +54,40 @@ body {
   background-color: rgba(247, 23, 53, 0.5);
 }
 
-/* The pointer is drawn on the same isometric grid as the logo and the
-   artifacts: every edge of it runs vertically or on a 2:1 slope, the way every
-   edge in the garden does. It is the size a pointer is — 20px — because a
-   cursor you have to look at is a cursor in the way.
+/* The pointer is a bare triangle leaning on its long vertical side, in the
+   accent, with the same shape cut out of the middle of it. It is the size a
+   pointer is, because a cursor you have to look at is a cursor in the way.
 
-   Outlined by default, in the same red line the arrows on the page are drawn
-   in, and filled in over anything that can be clicked: full or empty is the one
-   difference that still reads at 20px. Each carries the other colour as its
-   outline, so both stay visible over the black of a code block.
+   Over anything that can be clicked it becomes a hand, as tall as the triangle
+   and as thick in the line, put together out of separate blocks. The blocks
+   and the gaps between them sit on whole pixels, or the gaps would blur shut.
+
+   Both carry a thin edge of paper, invisible on the page, that keeps them clear
+   of the black of a code block and of whatever is red already.
+
+   Every now and then it has a fit: `pointer.js` sets the two `-spasm`
+   properties, trailing comma included, to put a frame of it in front of the
+   calm one. The rest of the time they do not exist, and their empty fallback
+   leaves nothing behind. Both shapes are written down there too: change one,
+   change the other.
 
    Only where there is a real pointer to replace — a touch screen has none, and
    a coarse one is not being aimed a pixel at a time. */
+:root {
+  --pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='26' viewBox='0 0 20 26'%3E%3Cpath d='M2 2 L17 17.6 L2 23 Z M4.8 9 L11.8 16.6 L4.8 19.2 Z' fill='%23f71735' fill-rule='evenodd' stroke='%23f3ece3' stroke-width='2' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") 2 2;
+  --pointer-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='27' viewBox='0 0 22 27'%3E%3Cpath d='M5 2 h3 v12 h-3 Z M9 10 h3 v4 h-3 Z M13 10 h3 v4 h-3 Z M17 10 h2 l1 1 v3 h-3 Z M2 14 h3 v8 h-2 l-1 -1 Z M17 15 h3 v6 l-1 1 h-2 Z M5 22 h12 v2 l-1 1 h-10 l-1 -1 Z' fill='%23f71735' stroke='%23f3ece3' stroke-width='2' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E") 6 2;
+}
+
 @media (hover: hover) and (pointer: fine) {
   body {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M1.5 1.5 L15.5 8.5 L8.8 11.85 L11.4 17.05 L8.7 18.4 L6.1 13.2 L1.5 15.5 Z' fill='%23f3ece3' stroke='%23f71735' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, auto;
+    cursor: var(--pointer-spasm,) var(--pointer), auto;
   }
 
   a,
   button,
   summary,
   [role="button"] {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M1.5 1.5 L15.5 8.5 L8.8 11.85 L11.4 17.05 L8.7 18.4 L6.1 13.2 L1.5 15.5 Z' fill='%23f71735' stroke='%23f3ece3' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, pointer;
+    cursor: var(--pointer-link-spasm,) var(--pointer-link), pointer;
   }
 }
 

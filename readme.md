@@ -23,6 +23,14 @@ Opening the site plays the growth once (`client/logo-growing.svg`), and the same
 loop as the loader while Render wakes up (`client/logo-loading.svg`). The rule and what
 has to be regenerated with it are written down in `CLAUDE.md`.
 
+## The pointer
+
+A red triangle, and a hand over anything that can be clicked: two SVG cursors in
+`client/style.css`. Every 25 to 80 seconds, for no reason, it has a fit that lasts a second
+and a half and then goes back to normal — `client/pointer.js`, which never does it to anyone
+who asked for reduced motion. To see one without waiting, call `playPointerSpasm()` in the
+console.
+
 ## Routes
 
 `/` shows the promoted articles, `/articles` is the index of everything listed, and
