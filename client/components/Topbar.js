@@ -1,6 +1,8 @@
 // The bed in the logo never grows past a 3x3 of tiles: this mirrors GRID_MAX
 // in tools/generate-artifacts.py, which is what actually draws the thing.
 const GARDEN_GRID_MAX = 3;
+// Same for BUTTERFLIES_MAX: one for every project the bed has no tile left for.
+const GARDEN_BUTTERFLIES_MAX = 4;
 // How long a touch has to stay down before it counts as "hold to read", instead
 // of a tap that goes home.
 const GARDEN_HOLD_MS = 350;
@@ -15,7 +17,8 @@ class Topbar {
   /**
    * What the logo is showing right now. Same rule as `garden_growth` in
    * tools/generate-artifacts.py: the bed is the smallest square grid that
-   * holds every project, and every published article plants one plant in it.
+   * holds every project, every published article plants one plant in it, and
+   * past a full bed every further project brings a butterfly.
    * @param {Array} articles
    */
   static gardenState(articles) {
@@ -26,7 +29,11 @@ class Topbar {
       Math.max(1, Math.ceil(Math.sqrt(Math.max(1, projects))))
     );
     const tiles = side * side;
-    return { tiles, plants: Math.max(1, Math.min(tiles, published)) };
+    const butterflies = Math.min(
+      GARDEN_BUTTERFLIES_MAX,
+      Math.max(0, projects - GARDEN_GRID_MAX * GARDEN_GRID_MAX)
+    );
+    return { tiles, plants: Math.max(1, Math.min(tiles, published)), butterflies };
   }
 
   static _count(value, singular, plural) {
@@ -34,11 +41,17 @@ class Topbar {
   }
 
   static _tooltipText(articles) {
-    const { tiles, plants } = Topbar.gardenState(articles);
+    const { tiles, plants, butterflies } = Topbar.gardenState(articles);
+    const visitors = butterflies
+      ? `${butterflies === 1 ? "C'è anche" : 'Ci sono anche'}
+        ${Topbar._count(butterflies, 'farfalla', 'farfalle')}:
+        ${butterflies === 1 ? 'un progetto che non ci stava' : 'i progetti che non ci stavano'} più.`
+      : '';
     return `
       Questo logo è il mio orto: adesso ha
       ${Topbar._count(tiles, 'mattonella', 'mattonelle')} e
       ${Topbar._count(plants, 'pianta', 'piante')}, una per ogni articolo.
+      ${visitors}
       Cresce ogni volta che pianto qualcosa di nuovo.
     `;
   }

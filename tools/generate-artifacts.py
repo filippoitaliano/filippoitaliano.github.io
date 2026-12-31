@@ -250,6 +250,133 @@ def atmosfere():
 
 
 # --------------------------------------------------------------------------
+# taccuino-di-unima: a travel companion for Pokémon White — an open notebook with
+# the region standing up from its pages like a pop-up, a Poké Ball landed on the
+# route stitched across it, and a Tepig peeking out of the tall grass.
+# --------------------------------------------------------------------------
+def _slab(outline, z, dz, color, oy):
+    """An irregular layer of card: `outline` is clockwise on the ground plane, so
+    the walls worth drawing are the ones whose outside faces the viewer."""
+    out = []
+    n = len(outline)
+    for i in range(n):
+        (x1, y1), (x2, y2) = outline[i], outline[(i + 1) % n]
+        nx, ny = y2 - y1, -(x2 - x1)
+        if nx + ny <= 0:
+            continue
+        wall = [iso(x1, y1, z + dz, oy=oy), iso(x2, y2, z + dz, oy=oy),
+                iso(x2, y2, z, oy=oy), iso(x1, y1, z, oy=oy)]
+        # same light as `box`: the side towards the right is the brighter one
+        out.append((x1 + y1 + x2 + y2,
+                    f'    <polygon points="{pts(wall)}" fill="{shade(color, 0.86 if nx > ny else 0.72)}"/>'))
+    out.sort()
+    top = pts([iso(x, y, z + dz, oy=oy) for x, y in outline])
+    return "\n".join([w for _, w in out] + [f'    <polygon points="{top}" fill="{color}"/>'])
+
+
+def _pyramid(x, y, z, r, h, color, oy):
+    """A folded paper cone: a tree, or a roof."""
+    tip = iso(x, y, z + h, oy=oy)
+    left, front, right = (iso(x + a, y + b, z, oy=oy) for a, b in ((-r, r), (r, r), (r, -r)))
+    return (f'    <polygon points="{pts([left, front, tip])}" fill="{shade(color, 0.78)}"/>\n'
+            f'    <polygon points="{pts([front, right, tip])}" fill="{color}"/>')
+
+
+def _poke_ball(cx, cy, r, tilt):
+    """Drawn as a sphere and not as a flat badge: the band bends round the front."""
+    red, white, ink = "#f71735", "#fbf6ee", "#3a3532"
+    bow = r * 0.3    # how far the band sags, seen from slightly above
+    band = f"M{-r} 0 Q0 {bow * 2:.2f} {r} 0"
+    by = bow
+    return f"""  <g transform="translate({cx:.2f} {cy:.2f}) rotate({tilt})">
+    <circle r="{r}" fill="{white}"/>
+    <path d="M{-r} 0 A{r} {r} 0 0 0 {r} 0 Q{r * 0.7:.2f} {r * 0.75:.2f} 0 {r * 0.78:.2f} Q{-r * 0.5:.2f} {r * 0.7:.2f} {-r} 0 z" fill="{shade(white, 0.84)}"/>
+    <path d="{band} A{r} {r} 0 0 0 {-r} 0 z" fill="{red}"/>
+    <path d="M{-r} 0 A{r} {r} 0 0 1 {-r * 0.55:.2f} {-r * 0.835:.2f} Q{-r * 0.8:.2f} {-r * 0.2:.2f} {-r * 0.35:.2f} {bow * 0.9:.2f} Q{-r * 0.7:.2f} {bow * 0.6:.2f} {-r} 0 z" fill="{shade(red, 0.8)}"/>
+    <ellipse cx="{r * 0.36:.2f}" cy="{-r * 0.55:.2f}" rx="{r * 0.24:.2f}" ry="{r * 0.15:.2f}" transform="rotate(32 {r * 0.36:.2f} {-r * 0.55:.2f})" fill="#ffffff" opacity="0.75"/>
+    <path d="{band}" fill="none" stroke="{ink}" stroke-width="{r * 0.2:.2f}"/>
+    <circle r="{r}" fill="none" stroke="{ink}" stroke-width="1.5"/>
+    <circle cy="{by:.2f}" r="{r * 0.31:.2f}" fill="{ink}"/>
+    <circle cy="{by:.2f}" r="{r * 0.19:.2f}" fill="{white}"/>
+  </g>"""
+
+
+def _tepig(cx, cy, s):
+    """Only the head: the rest of it is in the grass."""
+    fur, dark, snout, blaze, ink = "#e8833a", "#3a3532", "#f0566a", "#e8b93f", "#3a3532"
+    return f"""  <g transform="translate({cx:.2f} {cy:.2f}) scale({s})">
+    <path d="M-8 -6 C-15 -10 -17 -17 -14 -21 C-9 -19 -4 -14 -3 -9 z" fill="{dark}"/>
+    <path d="M8 -6 C15 -10 17 -17 14 -21 C9 -19 4 -14 3 -9 z" fill="{shade(dark, 1.15)}"/>
+    <ellipse rx="13.5" ry="11.5" fill="{fur}"/>
+    <path d="M-13 -3 C-12 -9 -6 -11.6 0 -11.5 C6 -11.6 12 -9 13 -3 C9 -5.5 5 -5 2.6 -1 L-2.6 -1 C-5 -5 -9 -5.5 -13 -3 z" fill="{dark}"/>
+    <path d="M-2.4 -10.5 L2.4 -10.5 L1.8 1 L-1.8 1 z" fill="{blaze}"/>
+    <g fill="#ffffff"><ellipse cx="-7" cy="-0.6" rx="3" ry="3.5"/><ellipse cx="7" cy="-0.6" rx="3" ry="3.5"/></g>
+    <g fill="{ink}"><ellipse cx="-6.3" cy="-0.2" rx="1.8" ry="2.5"/><ellipse cx="6.3" cy="-0.2" rx="1.8" ry="2.5"/></g>
+    <ellipse cy="4.4" rx="4.8" ry="3.6" fill="{snout}"/>
+    <g fill="{shade(snout, 0.55)}"><circle cx="-1.6" cy="4.4" r="0.9"/><circle cx="1.6" cy="4.4" r="0.9"/></g>
+  </g>"""
+
+
+def _tall_grass(cx, cy, w, color, tall=1.0):
+    """A tuft wide enough to hide in."""
+    blades = []
+    n = 7
+    for i in range(n):
+        t = i / (n - 1) * 2 - 1
+        x, h = cx + t * w, (11 + (i % 2) * 4 - (1 - abs(t)) * 3) * tall
+        blades.append(f'<path d="M{x - 2.6:.2f} {cy + (1 - abs(t)) * 2:.2f} L{x + t * 4:.2f} {cy - h:.2f} '
+                      f'L{x + 2.6:.2f} {cy + (1 - abs(t)) * 2:.2f} z" fill="{shade(color, 1.25 if i % 2 else 0.95)}"/>')
+    return "  <g>" + "".join(blades) + "</g>"
+
+
+def taccuino_di_unima():
+    cover, paper, leaf, route, ink = "#f71735", "#fbf6ee", "#2a7061", "#f71735", "#3a3532"
+    oy = 93.0
+    out = [ground_shadow(87.5, 123, 54, 16)]
+    out.append("  <g>")
+    # the notebook: a red cover, and a block of pages on each side of the spine
+    out.append("    " + box(-43, -31, 0, 86, 62, 2.5, cover, oy=oy))
+    out.append("    " + box(-41, -29, 2.5, 40.4, 58, 4, paper, oy=oy))
+    out.append("    " + box(0.6, -29, 2.5, 40.4, 58, 4, paper, oy=oy))
+    # notes taken along the bottom of both pages, where the land leaves room
+    for x, y, w in ((-37, 21, 27), (-37, 25, 18), (8, 24, 28)):
+        out.append("    " + plate(x, y, 6.7, w, 1.4, ink, oy=oy, opacity=0.35))
+    # the region, cut out one height at a time
+    ground, hill, peak = shade(leaf, 1.5), shade(leaf, 1.22), leaf
+    out.append(_slab([(-36, -20), (-26, -26), (28, -26), (37, -16), (36, 8), (26, 19),
+                      (6, 15), (-12, 17), (-32, 12)], 6.5, 4, ground, oy))
+    out.append(_slab([(-32, -18), (-23, -23), (6, -23), (10, -12), (-4, -4), (-26, -3)],
+                     10.5, 5, hill, oy))
+    out.append(_slab([(-28, -17), (-20, -20), (-4, -20), (-3, -13), (-14, -8), (-25, -9)],
+                     15.5, 6, peak, oy))
+    # the route, sewn in short red stitches from one town to the next
+    stops = [iso(x, y, 10.8, oy=oy) for x, y in ((-24, 8), (-8, 10), (4, 4), (16, 8), (28, -2), (24, -18))]
+    out.append(f'    <polyline points="{pts(stops)}" fill="none" stroke="{route}" stroke-width="2.4" '
+               f'stroke-linejoin="round" stroke-dasharray="5 3.4"/>')
+    # woods and houses, back to front
+    things = [(16, -21, "tree"), (28, -18, "tree"), (-29, 1, "tree"), (4, 12, "house")]
+    for x, y, kind in sorted(things, key=lambda t: t[0] + t[1]):
+        if kind == "tree":
+            out.append(_pyramid(x, y, 10.5, 3.6, 13, shade(leaf, 0.92), oy))
+        else:
+            out.append("    " + box(x - 3, y - 3, 10.5, 6, 6, 5, paper, oy=oy))
+            out.append(_pyramid(x, y, 15.5, 3.9, 5, "#c6aa4a", oy))
+    out.append("  </g>")
+    # you are here: the ball has just landed on the route
+    mx, my = iso(-9, 0, 10.8, oy=oy)
+    out.append(f'  <ellipse cx="{mx:.2f}" cy="{my:.2f}" rx="17" ry="7.5" fill="{ink}" opacity="0.28"/>')
+    out.append(_poke_ball(mx, my - 17, 19, -12))
+    # and somebody is watching it from the tall grass
+    gx, gy = iso(29, 0, 10.8, oy=oy)
+    out.append(_tall_grass(gx, gy - 3, 15, shade(leaf, 0.8)))
+    out.append(_tepig(gx, gy - 11, 1.05))
+    out.append(_tall_grass(gx, gy + 4, 15, leaf, 0.72))
+    for nx, ny, r, o in ((36, 42, 3.2, 0.45), (141, 48, 2.6, 0.4), (128, 28, 2.0, 0.3)):
+        out.append(f'  <circle cx="{nx}" cy="{ny}" r="{r}" fill="{route}" opacity="{o}"/>')
+    return wrap("taccuino-di-unima", "\n".join(out))
+
+
+# --------------------------------------------------------------------------
 # soffritto: a desktop app that keeps several copies of the same project on
 # the go at once — a pan on the burner, with the environments diced into it
 # like onion, carrot and celery, all sizzling together.
@@ -447,6 +574,8 @@ SOIL, LEAF, POT, BLOOM, POLLEN = "#9a634e", "#2a7061", "#c6aa4a", "#f71735", "#e
 GRID_MAX = 3           # at most a 3x3 bed: past that the tiles turn to mush
 PETALS_MIN = 5
 PETALS_MAX = 8
+# A project the bed has no tile left for brings a butterfly instead.
+BUTTERFLIES_MAX = 4    # any more and they hide the plants
 # How wide the whole bed is drawn for each grid side. It grows, but far more
 # slowly than the number of tiles, so the garden keeps sitting inside the
 # guide circle instead of bursting out of it.
@@ -468,14 +597,18 @@ def garden_growth(articles, projects):
 
     - the bed is the smallest square grid of tiles that holds every project;
     - every article puts one plant in it, filling the tiles from the middle out;
-    - the flower opens a petal further as the site fills up.
+    - the flower opens a petal further as the site fills up;
+    - once the bed is as big as it gets, every further project brings a
+      butterfly to it.
     """
     articles, projects = max(0, articles), max(0, projects)
     side = min(GRID_MAX, max(1, math.ceil(math.sqrt(max(1, projects)))))
     tiles = side * side
     plants = max(1, min(tiles, articles))
     petals = min(PETALS_MAX, PETALS_MIN + (articles + projects) // 4)
-    return {"side": side, "tiles": tiles, "plants": plants, "petals": petals}
+    butterflies = min(BUTTERFLIES_MAX, max(0, projects - GRID_MAX * GRID_MAX))
+    return {"side": side, "tiles": tiles, "plants": plants, "petals": petals,
+            "butterflies": butterflies}
 
 
 def read_growth(root):
@@ -583,6 +716,31 @@ def plant_body(index, petals):
     return (plant_sprout, plant_bush, plant_bud, plant_grass)[(index - 1) % 4]()
 
 
+# Where each butterfly hovers — x, y, tilt, size, wings — clear of the plants and
+# inside the guide circle.
+BUTTERFLIES = (
+    (117, 41, 16, 1.0, BLOOM),
+    (50, 52, -20, 0.85, POLLEN),
+    (134, 68, 24, 0.75, POLLEN),
+    (62, 30, -8, 0.7, BLOOM),
+)
+
+
+def butterfly(x, y, tilt, size, wing):
+    far = shade(wing, 1.3)
+    return (
+        f'  <g transform="translate({x} {y}) rotate({tilt}) scale({size})">\n'
+        f'    <path d="M0 0 C-3 -10 -13 -12 -13 -5 C-13 0 -6 2 0 1 z" fill="{far}"/>\n'
+        f'    <path d="M0 1 C-5 2 -10 5 -8 9 C-5 12 -1 7 0 3 z" fill="{shade(wing, 1.12)}"/>\n'
+        f'    <path d="M0 0 C3 -10 13 -12 13 -5 C13 0 6 2 0 1 z" fill="{wing}"/>\n'
+        f'    <path d="M0 1 C5 2 10 5 8 9 C5 12 1 7 0 3 z" fill="{shade(wing, 0.85)}"/>\n'
+        f'    <path d="M0 -4 V7" stroke="#3a3532" stroke-width="1.8" stroke-linecap="round"/>\n'
+        f'    <path d="M0 -4 L-3 -9 M0 -4 L3 -9" stroke="#3a3532" stroke-width="0.8" '
+        f'stroke-linecap="round"/>\n'
+        f'  </g>'
+    )
+
+
 # --- the bed ---------------------------------------------------------------
 
 def garden_scene(growth, ox=CX, oy_base=100.0, guides=True):
@@ -645,6 +803,9 @@ def garden_scene(growth, ox=CX, oy_base=100.0, guides=True):
             out.append(f'  <ellipse cx="{p[0]:.2f}" cy="{p[1]:.2f}" '
                        f'rx="{2.6 * scale:.2f}" ry="{1.4 * scale:.2f}" '
                        f'fill="{shade(SOIL, 1.3)}"/>')
+
+    # the growth frames stop at a full bed: they have none
+    out.extend(butterfly(*b) for b in BUTTERFLIES[:growth.get("butterflies", 0)])
     return "\n".join(out)
 
 
@@ -782,6 +943,7 @@ if __name__ == "__main__":
     growth = read_growth(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     # Paths are relative to the client dir: `python3 tools/generate-artifacts.py client`.
     targets = {
+        "artifacts/taccuino-di-unima.svg": taccuino_di_unima(),
         "artifacts/brainwasd.svg": brainwasd(),
         "artifacts/soffritto.svg": soffritto(),
         "artifacts/blindtales-app.svg": blindtales_app(),
@@ -802,4 +964,4 @@ if __name__ == "__main__":
         with open(path, "w") as fh:
             fh.write(content)
         print("wrote", path)
-    print("garden: {tiles} tiles, {plants} plants, {petals} petals".format(**growth))
+    print("garden: {tiles} tiles, {plants} plants, {petals} petals, {butterflies} butterflies".format(**growth))
