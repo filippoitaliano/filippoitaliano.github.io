@@ -36,15 +36,13 @@ console.
 `/` shows the promoted articles, `/articles` is the index of everything listed, and
 `/article/<id>` is a single one. They are all client side: on Render, `render.yaml` rewrites
 every path that is not a file to `index.html` (which is why it links its scripts with absolute
-paths). `404.html` and its `#bookmark` redirect are the same trick for GitHub Pages, kept until
-the garden has finished moving.
+paths).
 
 ## Social preview
 
 Shared links show the card in `client/og-image.png` (1200x630), declared with Open Graph
-and Twitter meta tags in `index.html` and in `404.html` — the latter matters because
-GitHub Pages serves it for deep links like `/article/<id>`, and crawlers never run the
-bookmark redirect. Regenerate the card with `python3 tools/generate-og-image.py client`
+and Twitter meta tags in `index.html`, which Render serves for every path, deep links like
+`/article/<id>` included. Regenerate the card with `python3 tools/generate-og-image.py client`
 (needs `pip install playwright`); edit the copy and layout inside that script.
 
 ## Run in development mode
@@ -56,7 +54,7 @@ bookmark redirect. Regenerate the card with `python3 tools/generate-og-image.py 
 
 ## Production
 
-- Frontend: moving from GitHub Pages (the `CNAME` file) to a Render static site, declared in
-  `render.yaml`. Its build only copies out what visitors get (`index.html`, `client`, the apps):
+- Frontend: a Render static site, declared in `render.yaml` and kept in sync by a Blueprint,
+  `https://garden.filippoitaliano.com`. Its build only copies out what visitors get (`index.html`, `client`, the apps):
   a new top-level app folder has to be added to that list.
 - Backend: Render, configured from the dashboard rather than `render.yaml`, `https://filippoitaliano-github-io.onrender.com` — root directory `server`, start command `npm start`.
