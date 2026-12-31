@@ -1,7 +1,10 @@
 # garden.filippoitaliano.com
 
-A hand-rolled, decoupled microblog: a vanilla JS front-end on GitHub Pages, a
-small Node server on Render, articles in `data/articles.json`.
+A hand-rolled, decoupled microblog: a vanilla JS front-end and a small Node
+server, both on Render, articles in `data/articles.json`. The front-end is a
+static site in `render.yaml` whose build copies out `index.html`, `client` and
+the app folders (`atmosfere`, `tomato-timer`): a new top-level folder meant for
+visitors has to be added there, or it will not be served.
 
 ## The garden has to grow
 
