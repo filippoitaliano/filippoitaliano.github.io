@@ -4,8 +4,6 @@ window.onload = function() {
   // get('http://localhost:8082/articles', (articles) => {
   get('https://filippoitaliano-github-io.onrender.com/articles', (articles) => {
     if (articles) {
-      handleBookmarkedPath();
-
       renderContent(articles);
 
       // Custom client side rooting event
@@ -23,9 +21,6 @@ window.onload = function() {
 let logoHasGrown = false;
 
 const renderContent = (articles) => {
-  // Hash used only to support bookmarking, better to reset now
-  location.hash = '';
-
   const root = document.getElementById("app");
   clearNodeContent(root);
 

@@ -16,7 +16,6 @@ const DATA_DIR = path.join(__dirname, '..', 'data');
 const ALLOWED_ORIGINS = [
   // 'http://localhost:8080',
   'https://garden.filippoitaliano.com',
-  'https://filippoitaliano.github.io'
 ];
 
 const updateGenericLog = () => {
