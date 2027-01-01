@@ -152,7 +152,7 @@ def build_html(client_dir):
         <p>Il microblog dove coltivo i miei esperimenti: appunti di codice, piccoli
         strumenti e cose imparate strada facendo.</p>
         <div class="footer">
-          <span class="domain">garden.filippoitaliano.com</span>
+          <span class="domain">giardino.filippoitaliano.com</span>
           <span class="artifacts">
             {artifact_tags}
           </span>

@@ -1,4 +1,4 @@
-# garden.filippoitaliano.com
+# giardino.filippoitaliano.com
 
 A hand-rolled, decoupled microblog: a vanilla JS front-end and a small Node
 server, both on Render, articles in `data/articles.json`. The front-end is a

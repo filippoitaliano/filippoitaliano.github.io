@@ -32,7 +32,7 @@ const ARTICLES_BAR_ARTIFACTS = [
   {
     name: 'tomato-timer',
     src: '/client/artifacts/tomato-timer.svg',
-    href: 'https://garden.filippoitaliano.com/tomato-timer/',
+    href: 'https://giardino.filippoitaliano.com/tomato-timer/',
     alt: 'an isometric tomato with a clock dial',
   },
   {
@@ -44,7 +44,7 @@ const ARTICLES_BAR_ARTIFACTS = [
   {
     name: 'atmosfere',
     src: '/client/artifacts/atmosfere.svg',
-    href: 'https://garden.filippoitaliano.com/atmosfere/',
+    href: 'https://giardino.filippoitaliano.com/atmosfere/',
     alt: 'an isometric board of mood pads with rings of sound rising from the pressed one',
   },
   {
