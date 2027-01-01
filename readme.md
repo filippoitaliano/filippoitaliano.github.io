@@ -54,7 +54,9 @@ and Twitter meta tags in `index.html`, which Render serves for every path, deep 
 
 ## Production
 
-- Frontend: a Render static site, declared in `render.yaml` and kept in sync by a Blueprint,
-  `https://garden.filippoitaliano.com`. Its build only copies out what visitors get (`index.html`, `client`, the apps):
+- Frontend: the Render static site `giardino`, `https://garden.filippoitaliano.com` (also
+  `https://giardino.onrender.com`). Its build only copies out what visitors get (`index.html`, `client`, the apps):
   a new top-level app folder has to be added to that list.
-- Backend: Render, configured from the dashboard rather than `render.yaml`, `https://filippoitaliano-github-io.onrender.com` — root directory `server`, start command `npm start`.
+- Backend: the Render web service `giardino-italiano-server`, `https://giardino-italiano-server.onrender.com` — root
+  directory `server`, start command `npm start`, Frankfurt, free plan (it sleeps when idle).
+- Both are declared in `render.yaml`, which the `giardino` Blueprint applies on every push to `master`.
