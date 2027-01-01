@@ -7,6 +7,8 @@ services:
     runtime: static
     buildCommand: mkdir -p dist && cp -r index.html client atmosfere tomato-timer dist/
     staticPublishPath: dist
+    domains:
+      - giardino.filippoitaliano.com
     routes:
       # Routes are client side: any path that is not a file gets the app, which
       # reads location.pathname. Real files (client/, the apps) are served first.
@@ -17,8 +19,9 @@ services:
   # The back-end: serves the articles in data/articles.json to the front-end.
   # On the free plan it sleeps when idle, which is why the front-end shows the
   # growing garden while it waits.
+  # Its onrender.com address is the one the front-end calls, in client/app.js.
   - type: web
-    name: giardino-server
+    name: giardino-italiano-server
     runtime: node
     region: frankfurt
     plan: free
