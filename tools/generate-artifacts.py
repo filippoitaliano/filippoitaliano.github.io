@@ -561,7 +561,7 @@ def blindtales_app():
 
 
 # --------------------------------------------------------------------------
-# filippoitaliano.github.io: the digital garden — the plot of soil that is also
+# Giardino: the digital garden — the plot of soil that is also
 # the site logo and the favicon.
 #
 # The garden is not a fixed drawing: it is generated from how much has been
@@ -888,7 +888,7 @@ def logo_loading():
 
 def garden_site(growth):
     """The repo artifact shown in the articles bar."""
-    return wrap("filippoitaliano.github.io", garden_scene(growth))
+    return wrap("Giardino", garden_scene(growth))
 
 
 def site_logo(growth):

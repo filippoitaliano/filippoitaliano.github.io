@@ -146,7 +146,7 @@ def build_html(client_dir):
     </svg>
     <div class="card">
       <div>
-        <div class="eyebrow"><span class="dot"></span>Garden</div>
+        <div class="eyebrow"><span class="dot"></span>Giardino</div>
         <h1>Filippo&nbsp;Italiano</h1>
         <hr class="rule" />
         <p>Il microblog dove coltivo i miei esperimenti: appunti di codice, piccoli
