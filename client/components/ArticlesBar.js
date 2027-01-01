@@ -54,9 +54,9 @@ const ARTICLES_BAR_ARTIFACTS = [
     alt: 'an isometric raspberry pi board',
   },
   {
-    name: 'filippoitaliano.github.io',
+    name: 'Giardino',
     src: '/client/artifacts/garden.svg',
-    href: 'https://github.com/filippoitaliano/filippoitaliano.github.io',
+    href: 'https://github.com/filippoitaliano/Giardino',
     alt: 'an isometric garden plot with a sprout',
   },
 ];
